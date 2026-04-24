@@ -10,6 +10,40 @@ python merge_sort.py
 """
 
 
+def _merge(left: list, right: list) -> list:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    :param left: Left collection
+    :param right: Right collection
+    :return: Merged result
+
+    Examples:
+    >>> _merge([1, 3, 5], [2, 4, 6])
+    [1, 2, 3, 4, 5, 6]
+    >>> _merge([], [1, 2])
+    [1, 2]
+    >>> _merge([1, 2], [])
+    [1, 2]
+    >>> _merge([], [])
+    []
+    >>> _merge([1, 2], [2, 3])
+    [1, 2, 2, 3]
+    >>> _merge([3, 1], [2, 4])
+    [1, 2, 3, 4]
+    """
+    if left != sorted(left):
+        left = sorted(left)
+    if right != sorted(right):
+        right = sorted(right)
+    result = []
+    while left and right:
+        result.append(left.pop(0) if left[0] <= right[0] else right.pop(0))
+    result.extend(left)
+    result.extend(right)
+    return result
+
+
 def merge_sort(collection: list) -> list:
     """
     Sorts a list using the merge sort algorithm.
@@ -27,27 +61,13 @@ def merge_sort(collection: list) -> list:
     []
     >>> merge_sort([-2, -5, -45])
     [-45, -5, -2]
+    >>> merge_sort([1])
+    [1]
     """
-
-    def merge(left: list, right: list) -> list:
-        """
-        Merge two sorted lists into a single sorted list.
-
-        :param left: Left collection
-        :param right: Right collection
-        :return: Merged result
-        """
-        result = []
-        while left and right:
-            result.append(left.pop(0) if left[0] <= right[0] else right.pop(0))
-        result.extend(left)
-        result.extend(right)
-        return result
-
     if len(collection) <= 1:
         return collection
     mid_index = len(collection) // 2
-    return merge(merge_sort(collection[:mid_index]), merge_sort(collection[mid_index:]))
+    return _merge(merge_sort(collection[:mid_index]), merge_sort(collection[mid_index:]))
 
 
 if __name__ == "__main__":
