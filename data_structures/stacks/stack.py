@@ -141,6 +141,25 @@ class Stack[T]:
         """
         return len(self.stack)
 
+    def contains(self, item: T) -> bool:
+        """
+        Check if item is in stack.
+
+        >>> S = Stack(3)
+        >>> S.push(10)
+        >>> S.contains(10)
+        True
+
+        >>> S = Stack(3)
+        >>> S.push(10)
+        >>> S.contains(20)
+        False
+
+        >>> Stack().contains(10)
+        False
+        """
+        return self.__contains__(item)
+
     def __contains__(self, item: T) -> bool:
         """
         Check if item is in stack
@@ -205,6 +224,10 @@ def test_stack() -> None:
 
     assert 5 in stack
     assert 55 not in stack
+
+    assert stack.contains(5) is True
+    assert stack.contains(55) is False
+    assert Stack().contains(10) is False
 
 
 if __name__ == "__main__":
